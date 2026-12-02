@@ -2116,7 +2116,7 @@
           <span class="flow-arrow">→</span>
         </div>
         <div class="hero-flow-step">
-          <div class="flow-item"><span class="flow-num">2</span>Auto-Build Agent</div>
+          <div class="flow-item"><span class="flow-num">2</span>Self-Build Agent</div>
           <span class="flow-arrow">→</span>
         </div>
         <div class="hero-flow-step">
@@ -2135,7 +2135,7 @@
     <div class="container">
       <div class="stats-grid">
         <div class="stat-item reveal">
-          <h3><span data-count="100">0</span>+</h3>
+          <h3><span>100</span>+</h3>
           <p>Enterprise Clients</p>
         </div>
         <div class="stat-item reveal reveal-d1">
@@ -2221,20 +2221,20 @@
       <div class="feature-block reveal">
         <div class="feature-text">
           <div class="feature-step">Step 01</div>
-          <h3>KnowledgeHub &amp; Auto-Build</h3>
-          <p>Turn the knowledge your business already has into a governed starting point for every agent. KnowledgeHub structures your content, detects conflicts, and automatically builds an initial agent configuration ready for review and testing.</p>
+          <h3>KnowledgeHub &amp; Self-Build</h3>
+          <p>Turn the knowledge your business already has into a governed agent foundation — fast. KnowledgeHub structures your content and detects conflicts, while Self-Build generates a review-ready agent configuration in minutes.</p>
           <ul class="feature-bullets">
             <li>Connect documents, SOPs, FAQs, websites, and product data in one governed workspace</li>
             <li>Organize content across seven knowledge types: chunks, Q&amp;A, graphs, knowledge points, products, workflows, and rules</li>
             <li>Surface conflicting or overlapping knowledge before it reaches your agent</li>
-            <li>Generate journeys, guidelines, glossary terms, and retrieval logic from uploaded business knowledge</li>
+            <li>Use Self-Build to quickly generate journeys, guidelines, glossary terms, and retrieval logic from approved business knowledge</li>
           </ul>
         </div>
         <div class="feature-mockup">
           <div class="mockup">
             <div class="mockup-bar">
               <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
-              <span class="mockup-bar-title">KnowledgeHub — Auto-Build Agent</span>
+              <span class="mockup-bar-title">KnowledgeHub — Self-Build</span>
             </div>
             <div class="mockup-body">
               <div class="mockup-sidebar">
@@ -2455,7 +2455,7 @@
             <svg viewBox="0 0 24 24"><path d="M12 3c1.5 2 2.5 4.5 2.5 7s-1 5-2.5 7c-1.5-2-2.5-4.5-2.5-7s1-5 2.5-7z" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12h3M18 12h3M5.5 6l2 1.5M16.5 16.5l2 1.5M5.5 18l2-1.5M16.5 7.5l2-1.5" stroke-linecap="round"/></svg>
           </div>
           <h4>Phone-Ready Voice Agents</h4>
-          <p>Launch agents that can call, listen, respond, handle interruptions, and hand off to your team when a conversation requires human judgment.</p>
+          <p>Launch voice agents that can call, listen, respond, handle interruptions, and hand off when human judgment is needed — with proven 99%+ compliance in regulated banking and insurance conversations.</p>
         </div>
         <div class="adv-card">
           <div class="adv-icon">
@@ -2468,8 +2468,8 @@
           <div class="adv-icon">
             <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.636 5.636l2.121 2.121M16.243 16.243l2.121 2.121M5.636 18.364l2.121-2.121M16.243 7.757l2.121-2.121" stroke-linecap="round"/><circle cx="12" cy="12" r="4"/></svg>
           </div>
-          <h4>Fast FDE Delivery</h4>
-          <p>Move from a defined business scenario to a tested production agent faster. Our FDE team works with your workflow, knowledge, and operating constraints to configure, validate, and launch the right agent for your business.</p>
+          <h4>Professional FDE Delivery</h4>
+          <p>Our experienced FDE team works alongside your business to turn a defined scenario into a tested, production-ready agent in as little as two weeks. We bring your workflows, knowledge, and operating constraints into the build, validation, and launch process.</p>
         </div>
         <div class="adv-card">
           <div class="adv-icon">
@@ -3219,28 +3219,6 @@
 
       render(0);
     })();
-
-    const countEls = document.querySelectorAll('[data-count]');
-    const countObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          const target = parseInt(el.dataset.count);
-          const duration = 1400;
-          const start = performance.now();
-          const step = (now) => {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = Math.floor(eased * target).toLocaleString();
-            if (progress < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-          countObserver.unobserve(el);
-        }
-      });
-    }, { threshold: 0.5 });
-
-    countEls.forEach(el => countObserver.observe(el));
 
     // ── KnowledgeHub structure switcher ──
     (() => {
